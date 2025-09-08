@@ -24,6 +24,16 @@ class GerbangResource extends Resource
     protected static ?string $navigationGroup = 'Operasional';
 
     protected static ?int $navigationSort = 32;
+    
+    public static function getModelLabel(): string
+    {
+        return 'Gerbang';
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return 'Daftar Gerbang Asal';
+    }
 
     public static function form(Form $form): Form
     {
@@ -65,9 +75,8 @@ class GerbangResource extends Resource
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
+                Tables\Actions\DeleteBulkAction::make()
+                    ->label('Delete'),
             ]);
     }
 

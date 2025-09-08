@@ -22,6 +22,16 @@ class DataCsResource extends Resource
     protected static ?string $navigationGroup = 'Data Pegawai';
 
     protected static ?int $navigationSort = 11;
+    
+    public static function getModelLabel(): string
+    {
+        return 'CS';
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return 'Data CS';
+    }
 
     protected static function getHeaderWidgets(): array
     {
@@ -83,9 +93,8 @@ class DataCsResource extends Resource
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
+                Tables\Actions\DeleteBulkAction::make()
+                    ->label('Delete'),
             ]);
     }
 

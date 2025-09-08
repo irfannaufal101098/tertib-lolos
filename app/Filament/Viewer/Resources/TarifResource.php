@@ -19,6 +19,16 @@ class TarifResource extends Resource
     protected static ?string $navigationGroup = 'Operasional';
 
     protected static ?int $navigationSort = 37;
+    
+    public static function getModelLabel(): string
+    {
+        return 'Tarif';
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return 'Daftar Tarif';
+    }
 
     public static function table(Table $table): Table
     {
@@ -26,7 +36,12 @@ class TarifResource extends Resource
             ->columns([
                 //
                 Tables\Columns\TextColumn::make('Gerbang.name')
-                ->label('Gerbang')
+                ->label('Gerbang Asal')
+                ->searchable()
+                ->sortable(),
+
+                Tables\Columns\TextColumn::make('GerbangTujuan.name')
+                ->label('Gerbang Tujuan')
                 ->searchable()
                 ->sortable(),
 

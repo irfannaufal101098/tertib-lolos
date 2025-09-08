@@ -24,10 +24,20 @@ class RekapResource extends Resource
     protected static ?string $navigationLabel = 'Rekap Data';
 
     protected static ?int $navigationSort = 12;
+    
+    public static function getModelLabel(): string
+    {
+        return 'Rekap Data';
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return 'Rekap Data';
+    }
 
     public static function getEloquentQuery(): Builder
     {
-        $query = parent::getEloquentQuery();
+        $query = parent::getEloquentQuery()->orderBy('tanggal', 'desc');
 
         if (in_array(Auth::user()->role->name, ['Admin', 'Validator', 'Viewer'])) {
             return $query;
@@ -129,11 +139,6 @@ class RekapResource extends Resource
                     ->label('Nama Security')
                     ->searchable()
                     ->sortable(),
-
-                // Tables\Columns\TextColumn::make('DataSecurity.nik')
-                //     ->label('NIK Security')
-                //     ->searchable()
-                //     ->sortable(),
 
                 Tables\Columns\TextColumn::make('DataSecurity.jabatan')
                     ->label('Jabatan Security')

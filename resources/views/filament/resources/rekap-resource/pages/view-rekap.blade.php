@@ -1,6 +1,6 @@
 <x-filament::page>
     @php
-        $userRole = Auth::user()->role->name;
+        $userRole = Auth::user() && Auth::user()->role ? Auth::user()->role->name : 'Guest';
     @endphp
 
     <div class="space-y-6 dark:bg-gray-900 dark:text-white">
@@ -8,7 +8,7 @@
         <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
             <h2 class="text-2xl font-bold">Detail Rekapan</h2>
             <a href="{{ url()->previous() }}"
-               class="flex items-center px-4 py-2 bg-white text-black text-sm font-medium rounded-md shadow hover:bg-blue-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-300">
+               class="flex items-center px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-md shadow hover:bg-primary-500 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-300">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                 </svg>
@@ -22,63 +22,87 @@
             <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Tanggal</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ \Carbon\Carbon::parse($record->tanggal)->format('d-m-Y') }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ isset($record->tanggal) ? \Carbon\Carbon::parse($record->tanggal)->format('d-m-Y') : '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Gerbang Tol</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->GerbangTujuan->name ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->GerbangTujuan)->name ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Shift</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->Shifts->shift ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->Shifts)->shift ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Nama CS</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->DataCs->nama ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->DataCs)->nama ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">NIK CS</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->DataCs->nik ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->DataCs)->nik ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Jabatan CS</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->DataCs->jabatan ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->DataCs)->jabatan ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Nama CSS</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->DataCss->nama ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->DataCss)->nama ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">NIK CSS</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->DataCss->nik ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->DataCss)->nik ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Jabatan CSS</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->DataCss->jabatan ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->DataCss)->jabatan ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Nama Asmen</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->Asmen->nama ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->Asmen)->nama ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">NIK Asmen</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->Asmen->nik ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->Asmen)->nik ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Jabatan Asmen</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->Asmen->jabatan ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->Asmen)->jabatan ?? '-' }}
+                    </dd>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Nama Security</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->DataSecurity->nama ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->DataSecurity)->nama ?? '-' }}
+                    </dd>
                 </div>
-                <!-- <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
-                    <dt class="font-bold text-gray-600 dark:text-gray-400">NIK Security</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->DataSecurity->nik ?? '-' }}</dd>
-                </div> -->
                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                     <dt class="font-bold text-gray-600 dark:text-gray-400">Jabatan Security</dt>
-                    <dd class="text-gray-800 dark:text-gray-200">{{ $record->DataSecurity->jabatan ?? '-' }}</dd>
+                    <dd class="text-gray-800 dark:text-gray-200">
+                        {{ optional($record->DataSecurity)->jabatan ?? '-' }}
+                    </dd>
                 </div>
             </dl>
         </div>
@@ -112,73 +136,107 @@
                         </tr>
                     </thead>
                     <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-600">
-                        @foreach ($record->DetailLolos as $detail)
-                            <tr>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->pukul }}</td>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->Gardu->gardu ?? '-' }}</td>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->nomor_resi_awal ?? '-' }}</td>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->nomor_resi_akhir ?? '-' }}</td>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->Gerbang->name ?? '-' }}</td>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->jumlah_kdr ?? '-' }}</td>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->GolKdr->golongan ?? '-' }}</td>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->nomor_kendaraan ?? '-' }}</td>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->Instansi->instansi ?? '-' }}</td>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->penanggung_jawab ?? '-' }}</td>
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
-                                    {{ $detail->surat_izin_lintas ? 'Ya' : 'Tidak' }}
-                                </td>
-                                <!-- Foto Surat -->
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
-                                    @if ($detail->surats->isNotEmpty())
-                                        <div class="flex flex-wrap gap-2">
-                                            @foreach ($detail->surats as $surat)
-                                                <img src="{{ asset('storage/' . $surat->surat) }}" alt="Foto Surat"
-                                                    class="w-16 h-16 object-cover rounded-lg cursor-pointer hover:opacity-75 transition-opacity duration-300"
-                                                    @click="open = true; imageUrl = '{{ asset('storage/' . $surat->surat) }}'">
-                                            @endforeach
-                                        </div>
-                                    @else
-                                        <span>-</span>
-                                    @endif
-                                </td>
-                                <!-- Foto Kendaraan -->
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
-                                    @if ($detail->fotos->isNotEmpty())
-                                        <div class="flex flex-wrap gap-2">
-                                            @foreach ($detail->fotos as $foto)
-                                                <img src="{{ asset('storage/' . $foto->foto) }}" alt="Foto Kendaraan"
-                                                    class="w-16 h-16 object-cover rounded-lg cursor-pointer hover:opacity-75 transition-opacity duration-300"
-                                                    @click="open = true; imageUrl = '{{ asset('storage/' . $foto->foto) }}'">
-                                            @endforeach
-                                        </div>
-                                    @else
-                                        <span>-</span>
-                                    @endif
-                                </td>
-                                @if(in_array($userRole, ['Admin', 'Verificator', 'Validator']))
+                        @if(isset($record->DetailLolos) && $record->DetailLolos->count() > 0)
+                            @foreach ($record->DetailLolos as $detail)
+                                <tr>
                                     <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
-                                        <div class="flex space-x-2">
-                                            <!-- Tombol Accept -->
-                                            <form action="{{ route('rekapan.accept-single', ['id' => $record->id, 'detailId' => $detail->id]) }}" method="POST">
-                                                @csrf
-                                                <button type="submit" class="px-4 py-2 bg-green-600 text-black text-sm font-medium rounded-md shadow hover:bg-green-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-green-300">
-                                                    Accept
-                                                </button>
-                                            </form>
-
-                                            <!-- Tombol Reject -->
-                                            <form action="{{ route('rekapan.reject-single', ['id' => $record->id, 'detailId' => $detail->id]) }}" method="POST">
-                                                @csrf
-                                                <button type="submit" class="px-4 py-2 bg-red-600 text-black text-sm font-medium rounded-md shadow hover:bg-red-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-red-300">
-                                                    Reject
-                                                </button>
-                                            </form>
-                                        </div>
+                                        {{ $detail->pukul ?? '-' }}
                                     </td>
-                                @endif
-                                <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">{{ $detail->status }}</td>
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ optional($detail->Gardu)->gardu ?? '-' }}
+                                    </td>
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ $detail->nomor_resi_awal ?? '-' }}
+                                    </td>
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ $detail->nomor_resi_akhir ?? '-' }}
+                                    </td>
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ optional($detail->Gerbang)->name ?? '-' }}
+                                    </td>
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ $detail->jumlah_kdr ?? '-' }}
+                                    </td>
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ optional($detail->GolKdr)->golongan ?? '-' }}
+                                    </td>
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ $detail->nomor_kendaraan ?? '-' }}
+                                    </td>
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ optional($detail->Instansi)->instansi ?? '-' }}
+                                    </td>
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ $detail->penanggung_jawab ?? '-' }}
+                                    </td>
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ isset($detail->surat_izin_lintas) && $detail->surat_izin_lintas ? 'Ya' : 'Tidak' }}
+                                    </td>
+                                    <!-- Foto Surat -->
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        @if (isset($detail->surats) && $detail->surats->isNotEmpty())
+                                            <div class="flex flex-wrap gap-2">
+                                                @foreach ($detail->surats as $surat)
+                                                    @if(isset($surat->surat) && !empty($surat->surat))
+                                                        <img src="{{ asset('storage/app/public/' . $surat->surat) }}" alt="Foto Surat"
+                                                            class="w-16 h-16 object-cover rounded-lg cursor-pointer hover:opacity-75 transition-opacity duration-300"
+                                                            @click="open = true; imageUrl = '{{ asset('storage/app/public/' . $surat->surat) }}'">
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        @else
+                                            <span>-</span>
+                                        @endif
+                                    </td>
+                                    <!-- Foto Kendaraan -->
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        @if (isset($detail->fotos) && $detail->fotos->isNotEmpty())
+                                            <div class="flex flex-wrap gap-2">
+                                                @foreach ($detail->fotos as $foto)
+                                                    @if(isset($foto->foto) && !empty($foto->foto))
+                                                        <img src="{{ asset('storage/app/public/' . $foto->foto) }}" alt="Foto Kendaraan"
+                                                            class="w-16 h-16 object-cover rounded-lg cursor-pointer hover:opacity-75 transition-opacity duration-300"
+                                                            @click="open = true; imageUrl = '{{ asset('storage/app/public/' . $foto->foto) }}'">
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        @else
+                                            <span>-</span>
+                                        @endif
+                                    </td>
+                                    @if(in_array($userRole, ['Admin', 'Verificator', 'Validator']))
+                                        <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                            <div class="flex space-x-2">
+                                                <!-- Tombol Accept -->
+                                                <form action="{{ route('rekapan.accept-single', ['id' => $record->id, 'detailId' => $detail->id]) }}" method="POST">
+                                                    @csrf
+                                                    <button type="submit" class="px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-md shadow hover:bg-green-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-green-300">
+                                                        Accept
+                                                    </button>
+                                                </form>
+
+                                                <!-- Tombol Reject -->
+                                                <form action="{{ route('rekapan.reject-single', ['id' => $record->id, 'detailId' => $detail->id]) }}" method="POST">
+                                                    @csrf
+                                                    <button type="submit" class="px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-md shadow hover:bg-red-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-red-300">
+                                                        Reject
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    @endif
+                                    <td class="px-4 py-2 text-sm text-gray-800 dark:text-gray-200">
+                                        {{ $detail->status ?? '-' }}
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @else
+                            <tr>
+                                <td colspan="{{ in_array($userRole, ['Admin', 'Verificator', 'Validator']) ? '15' : '14' }}" class="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
+                                    Tidak ada data detail kejadian
+                                </td>
                             </tr>
-                        @endforeach
+                        @endif
                     </tbody>
                 </table>
             </div>
@@ -187,7 +245,9 @@
             <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 mt-6">
                 <h3 class="text-xl font-semibold mb-4">Jumlah Kendaraan</h3>
                 <div class="text-gray-800 dark:text-gray-200 text-lg">
-                    Total Jumlah Kendaraan: <strong>{{ $record->DetailLolos->sum('jumlah_kdr') }}</strong>
+                    Total Jumlah Kendaraan: <strong>
+                        {{ isset($record->DetailLolos) ? $record->DetailLolos->sum('jumlah_kdr') : 0 }}
+                    </strong>
                 </div>
             </div>
 
@@ -198,41 +258,63 @@
                     @php
                         $totalBiaya = 0;
                     @endphp
-                    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        @foreach ($record->DetailLolos as $detail_lolos)
-                            @php
-                                $tarif = \App\Models\Tarif::whereHas('GolKdr', function($query) use ($detail_lolos) {
-                                    $query->where('golongan', $detail_lolos->GolKdr->golongan);
-                                })
-                                ->whereHas('Gerbang', function($query) use ($detail_lolos) {
-                                    $query->where('name', $detail_lolos->Gerbang->name);
-                                })
-                                ->whereHas('GerbangTujuan', function($query) use ($record) {
-                                    $query->where('name', $record->GerbangTujuan->name);
-                                })
-                                ->first();
+                    @if(isset($record->DetailLolos) && $record->DetailLolos->count() > 0)
+                        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            @foreach ($record->DetailLolos as $detail_lolos)
+                                @php
+                                    $tarif = null;
+                                    $biaya = 0;
 
-                                $biaya = $tarif ? $tarif->tarif * $detail_lolos->jumlah_kdr : 0;
-                                $totalBiaya += $biaya;
-                            @endphp
+                                    try {
+                                        if ($detail_lolos &&
+                                            optional($detail_lolos->GolKdr)->golongan &&
+                                            optional($detail_lolos->Gerbang)->name &&
+                                            optional($record->GerbangTujuan)->name) {
 
-                            <div class="p-4 bg-gray-100 dark:bg-gray-700 rounded-lg shadow-sm">
-                                <div class="flex justify-between items-center">
-                                    <div>
-                                        <strong class="text-lg">{{ $detail_lolos->GolKdr->golongan }}</strong> -
-                                        <strong class="text-lg">{{ $detail_lolos->Gerbang->name }}</strong>
+                                            $tarif = \App\Models\Tarif::whereHas('GolKdr', function($query) use ($detail_lolos) {
+                                                $query->where('golongan', $detail_lolos->GolKdr->golongan);
+                                            })
+                                            ->whereHas('Gerbang', function($query) use ($detail_lolos) {
+                                                $query->where('name', $detail_lolos->Gerbang->name);
+                                            })
+                                            ->whereHas('GerbangTujuan', function($query) use ($record) {
+                                                $query->where('name', $record->GerbangTujuan->name);
+                                            })
+                                            ->first();
+
+                                            $biaya = $tarif && isset($tarif->tarif) && isset($detail_lolos->jumlah_kdr)
+                                                ? $tarif->tarif * $detail_lolos->jumlah_kdr
+                                                : 0;
+                                        }
+                                    } catch (\Exception $e) {
+                                        $biaya = 0;
+                                    }
+
+                                    $totalBiaya += $biaya;
+                                @endphp
+
+                                <div class="p-4 bg-gray-100 dark:bg-gray-700 rounded-lg shadow-sm">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <strong class="text-lg">{{ optional($detail_lolos->GolKdr)->golongan ?? 'N/A' }}</strong> -
+                                            <strong class="text-lg">{{ optional($detail_lolos->Gerbang)->name ?? 'N/A' }}</strong>
+                                        </div>
+                                        <div class="text-sm text-gray-600 dark:text-gray-400">
+                                            Jumlah: <strong>{{ $detail_lolos->jumlah_kdr ?? 0 }}</strong>
+                                        </div>
                                     </div>
-                                    <div class="text-sm text-gray-600 dark:text-gray-400">
-                                        Jumlah: <strong>{{ $detail_lolos->jumlah_kdr }}</strong>
+                                    <div class="mt-2">
+                                        <span class="text-sm text-gray-500">Biaya: </span>
+                                        <span class="font-semibold">Rp {{ number_format($biaya, 0, ',', '.') }}</span>
                                     </div>
                                 </div>
-                                <div class="mt-2">
-                                    <span class="text-sm text-gray-500">Biaya: </span>
-                                    <span class="font-semibold">Rp {{ number_format($biaya, 0, ',', '.') }}</span>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <div class="text-center text-gray-500 dark:text-gray-400 py-8">
+                            Tidak ada data untuk perhitungan biaya
+                        </div>
+                    @endif
 
                     <div class="mt-6 p-4 bg-gray-200 dark:bg-gray-600 rounded-lg text-center">
                         <strong class="text-xl">Total Biaya: </strong>
@@ -268,33 +350,34 @@
                 <!-- Tombol Print -->
                 <a href="{{ route('rekapan.print', ['id' => $record->id]) }}"
                     target="_blank"
-                    class="px-4 py-2 bg-white text-black text-sm font-medium rounded-md shadow hover:bg-blue-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                    class="flex items-center px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-md shadow hover:bg-primary-500 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-300">
                     Print
                 </a>
 
-                <!-- Tombol Accept -->
-                <form action="{{ route('rekapan.accept', $record->id) }}" method="POST" onsubmit="return confirm('Apakah anda yakin ingin menerima semua?');">
-                    @csrf
-                    @foreach ($record->DetailLolos as $detail)
-                        <input type="hidden" name="detailLolosIds[]" value="{{ $detail->id }}">
-                    @endforeach
-                    <button type="submit" class="px-4 py-2 bg-green-600 text-black text-sm font-medium rounded-md shadow hover:bg-green-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-green-300">
-                        Accept All
-                    </button>
-                </form>
+                @if(isset($record->DetailLolos) && $record->DetailLolos->count() > 0)
+                    <!-- Tombol Accept -->
+                    <form action="{{ route('rekapan.accept', $record->id) }}" method="POST" onsubmit="return confirm('Apakah anda yakin ingin menerima semua?');">
+                        @csrf
+                        @foreach ($record->DetailLolos as $detail)
+                            <input type="hidden" name="detailLolosIds[]" value="{{ $detail->id }}">
+                        @endforeach
+                        <button type="submit" class="px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-md shadow hover:bg-green-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-green-300">
+                            Accept All
+                        </button>
+                    </form>
 
-                <!-- Tombol Reject -->
-                <form action="{{ route('rekapan.reject', $record->id) }}" method="POST" onsubmit="return confirm('Apakah anda yakin ingin menolak semua?');">
-                    @csrf
-                    @foreach ($record->DetailLolos as $detail)
-                        <input type="hidden" name="detailLolosIds[]" value="{{ $detail->id }}">
-                    @endforeach
-                    <button type="submit" class="px-4 py-2 bg-red-600 text-black text-sm font-medium rounded-md shadow hover:bg-red-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-red-300">
-                        Reject All
-                    </button>
-                </form>
+                    <!-- Tombol Reject -->
+                    <form action="{{ route('rekapan.reject', $record->id) }}" method="POST" onsubmit="return confirm('Apakah anda yakin ingin menolak semua?');">
+                        @csrf
+                        @foreach ($record->DetailLolos as $detail)
+                            <input type="hidden" name="detailLolosIds[]" value="{{ $detail->id }}">
+                        @endforeach
+                        <button type="submit" class="px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-md shadow hover:bg-red-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-red-300">
+                            Reject All
+                        </button>
+                    </form>
+                @endif
             @endif
         </div>
     </div>
 </x-filament::page>
-

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Lolos/Izin Lintas</title>
+    <title>Laporan Izin Lintas</title>
     <style>
         @page {
             margin: 2.5cm;
@@ -41,33 +41,36 @@
         }
 
         .header {
-            position: relative;
-            display: flex;
+            display: grid;
+            grid-template-columns: 80px 1fr 80px;
             align-items: center;
             margin-bottom: 30px;
             border-bottom: 2px solid #333;
             padding-bottom: 20px;
+            gap: 20px;
         }
 
         .logo {
             width: 80px;
             height: auto;
-            position: absolute;
-            left: 0;
-            top: 0;
         }
 
         .header-text {
-            flex-grow: 1;
             text-align: center;
         }
 
-        .header h1 {
+        .header-text h1 {
             font-size: 24px;
             font-weight: bold;
             margin: 0;
-            padding: 10px 0;
+            padding: 5px 0;
             letter-spacing: 1px;
+        }
+
+        .header-text p {
+            margin: 5px 0;
+            font-size: 18px;
+            font-weight: normal;
         }
 
         .content-section {
@@ -248,14 +251,16 @@
 <body>
     <div class="container page">
         <div class="header">
-        <img src="{{ asset('images/GambarTMJ.jpg') }}" alt="Tertib Lolos Logo" class="h-10 w-auto" width="80" height="50">
+            <img src="{{ asset('images/GambarTMJ.jpg') }}" alt="Tertib Lolos Logo" class="logo">
             <div class="header-text">
-                <h1>FORM LOLOS/ IZIN LINTAS</h1>
+                <h1>LAPORAN IZIN LINTAS</h1>
+                <p>Ruas Semarang-Solo</p>
             </div>
+            <div></div> <!-- Empty div to balance the grid -->
         </div>
 
         <div class="content-section">
-            <div class="toll-gate" style="text-align: center; margin-top: 10px;">
+            <div class="toll-gate">
                 Gerbang Tol: {{ $form->GerbangTujuan->name ?? '........................' }}
             </div>
 
@@ -268,25 +273,26 @@
             </div>
 
             <div class="personnel-info">
-                <div class="personnel-item">
-                    1. Nama    : {{ $form->DataCs->nama ?? '........................' }}<br>
-                       NIK     : {{ $form->DataCs->nik ?? '........................' }}<br>
-                       Jabatan : {{ $form->DataCs->jabatan ?? '........................' }}
-                </div>
-                <div class="personnel-item">
-                    2. Nama    : {{ $form->DataCss->nama ?? '........................' }}<br>
-                       NIK     : {{ $form->DataCss->nik ?? '........................' }}<br>
-                       Jabatan : {{ $form->DataCss->jabatan ?? '........................' }}
-                </div>
-                <div class="personnel-item">
-                    3. Nama    : {{ $form->Asmen->nama ?? '........................' }}<br>
-                       NIK     : {{ $form->Asmen->nik ?? '........................' }}<br>
-                       Jabatan : {{ $form->Asmen->jabatan ?? '........................' }}
-                </div>
-                <div class="personnel-item">
-                    4. Nama    : {{ $form->DataSecurity->nama ?? '........................' }}<br>
-                       <!-- NIK     : {{ $form->DataSecurity->nik ?? '........................' }}<br> -->
-                       Jabatan : {{ $form->DataSecurity->jabatan ?? '........................' }}
+                <div class="personnel-item" style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                    <div style="flex: 1; min-width: 45%;">
+                        1. Nama    : <strong>{{ $form->DataCs->nama ?? '........................' }}</strong><br>
+                           &nbsp;&nbsp;&nbsp;&nbsp;NIK     : {{ $form->DataCs->nik ?? '........................' }}</><br>
+                           &nbsp;&nbsp;&nbsp;&nbsp;Jabatan : {{ $form->DataCs->jabatan ?? '........................' }}</>
+                    </div>
+                    <div style="flex: 1; min-width: 45%;">
+                        3. Nama    : <strong>{{ $form->Asmen->nama ?? '........................' }}</strong><br>
+                           &nbsp;&nbsp;&nbsp;&nbsp;NIK     : {{ $form->Asmen->nik ?? '........................' }}<br>
+                           &nbsp;&nbsp;&nbsp;&nbsp;Jabatan : {{ $form->Asmen->jabatan ?? '........................' }}
+                    </div>
+                    <div style="flex: 1; min-width: 45%; margin-top: 15px;">
+                        2. Nama    : <strong>{{ $form->DataCss->nama ?? '........................' }}</strong><br>
+                           &nbsp;&nbsp;&nbsp;&nbsp;NIK     : {{ $form->DataCss->nik ?? '........................' }}<br>
+                           &nbsp;&nbsp;&nbsp;&nbsp;Jabatan : {{ $form->DataCss->jabatan ?? '........................' }}
+                    </div>
+                    <div style="flex: 1; min-width: 45%; margin-top: 15px;">
+                        4. Nama    : <strong>{{ $form->DataSecurity->nama ?? '........................' }}</strong><br>
+                           &nbsp;&nbsp;&nbsp;&nbsp;Jabatan : {{ $form->DataSecurity->jabatan ?? '........................' }}
+                    </div>
                 </div>
             </div>
 
@@ -335,25 +341,25 @@
         </table>
 
         <div class="signatures">
-            <div class="signature-box supervisor">
-                <div class="signature-title">Customer Service Supervisor</div>
-                <div class="signature-name">{{ $form->DataCss->nama ?? '' }}</div>
+            <div class="signature-box manager">
+                <div class="signature-title">Asmen Transaksi</div>
+                <div class="signature-name">{{ $form->Asmen->nama ?? '' }}</div>
                 <div class="signature-line"></div>
-                <div class="signature-nik">NIK. {{ $form->DataCss->nik ?? '' }}</div>
+                <div class="signature-nik">NIK. {{ $form->Asmen->nik ?? '' }}</div>
             </div>
 
             <div class="signature-box service">
-                <div class="signature-title">Customer Service</div>
+                <div class="signature-title">Customer Service (CS)</div>
                 <div class="signature-name">{{ $form->DataCs->nama ?? '' }}</div>
                 <div class="signature-line"></div>
                 <div class="signature-nik">NIK. {{ $form->DataCs->nik ?? '' }}</div>
             </div>
 
-            <div class="signature-box manager">
-                <div class="signature-title">Asmen Lalu Lintas</div>
-                <div class="signature-name">{{ $form->Asmen->nama ?? '' }}</div>
+            <div class="signature-box supervisor">
+                <div class="signature-title">Supervisor (CS)</div>
+                <div class="signature-name">{{ $form->DataCss->nama ?? '' }}</div>
                 <div class="signature-line"></div>
-                <div class="signature-nik">NIK. {{ $form->Asmen->nik ?? '' }}</div>
+                <div class="signature-nik">NIK. {{ $form->DataCss->nik ?? '' }}</div>
             </div>
         </div>
     </div>
@@ -366,7 +372,7 @@
                 @if ($detail->surats->isNotEmpty())
                     @foreach ($detail->surats as $surat)
                         <div class="photo-item">
-                            <img src="{{ asset('storage/' . $surat->surat) }}" alt="Foto Surat">
+                            <img src="{{ asset('storage/app/public/' . $surat->surat) }}" alt="Foto Surat">
                             <div class="photo-number">Nomor {{ $index + 1 }}: Foto Surat</div>
                         </div>
                     @endforeach
@@ -376,7 +382,7 @@
                 @if ($detail->fotos->isNotEmpty())
                     @foreach ($detail->fotos as $foto)
                         <div class="photo-item">
-                            <img src="{{ asset('storage/' . $foto->foto) }}" alt="Foto Kendaraan">
+                            <img src="{{ asset('storage/app/public/' . $foto->foto) }}" alt="Foto Kendaraan">
                             <div class="photo-number">Nomor {{ $index + 1 }}: Foto Kendaraan</div>
                         </div>
                     @endforeach
@@ -390,4 +396,3 @@
     </div>
 </body>
 </html>
-

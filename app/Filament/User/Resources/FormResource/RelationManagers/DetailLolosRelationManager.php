@@ -12,7 +12,7 @@ class DetailLolosRelationManager extends RelationManager
 {
     protected static string $relationship = 'detailLolos';
 
-    protected static ?string $recordTitleAttribute = 'id';
+    protected static ?string $recordTitleAttribute = null;
 
     public static function getEloquentQuery(): Builder
     {
@@ -45,8 +45,11 @@ class DetailLolosRelationManager extends RelationManager
 
     public function form(Forms\Form $form): Forms\Form
     {
+        $userRole = Auth::user()->role->name;
+
         return $form
             ->schema([
+                // Bagian form untuk Security
                 Forms\Components\Card::make()
                     ->schema([
                         Forms\Components\TimePicker::make('pukul')
@@ -62,19 +65,6 @@ class DetailLolosRelationManager extends RelationManager
                         Forms\Components\TextInput::make('jumlah_kdr')
                             ->label('Jumlah Kendaraan (Diisi oleh Security)'),
 
-                        Forms\Components\Repeater::make('surats')
-                            ->label('Foto Surat (Diisi oleh Security)')
-                            ->relationship('surats')
-                            ->schema([
-                                Forms\Components\FileUpload::make('surat')
-                                    ->label('Foto Surat')
-                                    ->image()
-                                    ->maxSize(5120)
-                                    ->directory('surats')
-                                    ->imageResizeMode('contain')
-                                    ->imageResizeTargetWidth(800),
-                            ]),
-
                         Forms\Components\Repeater::make('fotos')
                             ->label('Foto Kendaraan (Diisi oleh Security)')
                             ->relationship('fotos')
@@ -88,8 +78,10 @@ class DetailLolosRelationManager extends RelationManager
                                     ->imageResizeTargetWidth(800),
                             ]),
                     ])
-                    ->label('Diisi oleh Security'),
+                    ->label('Diisi oleh Security')
+                    ->hidden($userRole !== 'User2'), // Sembunyikan jika bukan Security
 
+                // Bagian form untuk CS
                 Forms\Components\Card::make()
                     ->schema([
                         Forms\Components\TextInput::make('nomor_resi_awal')
@@ -118,8 +110,22 @@ class DetailLolosRelationManager extends RelationManager
 
                         Forms\Components\Checkbox::make('surat_izin_lintas')
                             ->label('Surat Izin Lintas (Diisi oleh CS)'),
+
+                        Forms\Components\Repeater::make('surats')
+                            ->label('Foto Surat (Diisi oleh CS)')
+                            ->relationship('surats')
+                            ->schema([
+                                Forms\Components\FileUpload::make('surat')
+                                    ->label('Foto Surat')
+                                    ->image()
+                                    ->maxSize(5120)
+                                    ->directory('surats')
+                                    ->imageResizeMode('contain')
+                                    ->imageResizeTargetWidth(800),
+                            ]),
                     ])
-                    ->label('Diisi oleh CS'),
+                    ->label('Diisi oleh CS')
+                    ->hidden($userRole !== 'User'), // Sembunyikan jika bukan User
             ]);
     }
 
@@ -182,11 +188,11 @@ class DetailLolosRelationManager extends RelationManager
 
                 Tables\Columns\ImageColumn::make('surats.surat')
                     ->label('Foto Surat')
-                    ->url(fn ($record) => asset('storage/' . $record->surat)),
+                    ->url(fn ($record) => asset('storage/app/public/' . $record->surat)),
 
                 Tables\Columns\ImageColumn::make('fotos.foto')
                     ->label('Foto Kendaraan')
-                    ->url(fn ($record) => asset('storage/' . $record->foto)),
+                    ->url(fn ($record) => asset('storage/app/public/' . $record->foto)),
 
                 Tables\Columns\TextColumn::make('status')
                     ->label('Status')

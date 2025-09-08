@@ -3,7 +3,7 @@
 namespace App\Filament\Viewer\Resources\FormResource\Pages;
 
 use App\Filament\Viewer\Resources\FormResource;
-use Filament\Actions;
+use Filament\Actions\Action;
 use Filament\Resources\Pages\EditRecord;
 
 class EditForm extends EditRecord
@@ -13,7 +13,23 @@ class EditForm extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            // Actions\DeleteAction::make(),
+            Action::make('back')
+                ->label('Kembali')
+                ->url($this->previousUrl ?? static::getResource()::getUrl())
+                ->color('primary')
+                ->icon('heroicon-m-arrow-left'),
+        ];
+    }
+
+    public function getTitle(): string
+    {
+        return "Progress Form";
+    }
+
+    protected function getFormActions(): array
+    {
+        return [
         ];
     }
 }
+

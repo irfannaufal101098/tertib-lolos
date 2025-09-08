@@ -2,6 +2,14 @@ import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 
 export default defineConfig({
+    server: {
+allowedHosts: [
+      'tertiblolos.transmargajateng.co.id', // Tambahkan host yang diblokir
+      'all', // Jika ingin mengizinkan semua host (gunakan dengan hati-hati)
+    ],
+    port: 5176, // Gantilah dengan port yang kamu inginkan
+    host: '0.0.0.0'
+  },
     plugins: [
         laravel({
             input: [

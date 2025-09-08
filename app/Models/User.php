@@ -75,7 +75,7 @@ class User extends Authenticatable implements FilamentUser
             return true;
         }
 
-        else if ($panel->getId() === 'user' && $roles === 'User') {
+        else if ($panel->getId() === 'user' && ($roles === 'User' || $roles === 'User2')) {
             return true;
         }
 

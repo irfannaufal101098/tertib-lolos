@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Tertib Lolos</title>
+    <title>Login - Tertib Izin Lintas</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
     <style>
@@ -34,7 +34,7 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("{{ asset('images/login.jpeg') }}");
+            background-image: url("{{ asset('images/LoginPage.jpeg') }}");
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -82,13 +82,14 @@
         }
 
         .app-logo {
-            width: 90px;
-            height: 90px;
-            margin-bottom: 20px;
+            width: 160px;
+            height: 100px;
+            margin: 0 auto 20px auto;
+            display: block;
             border-radius: 50%;
             border: 4px solid rgba(255, 255, 255, 0.9);
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-            animation: float 6s ease-in-out infinite;
+            animation: float 4s ease-in-out infinite;
         }
 
         .app-name {
@@ -131,7 +132,6 @@
 
         .input-field input {
             width: 100%;
-            padding: 16px 15px;
             border-radius: 12px;
             border: 2px solid var(--input-border);
             font-size: 16px;
@@ -281,8 +281,8 @@
     <div class="filament-login-container">
         <div class="filament-login">
             <div class="login-header">
-                <img src="{{ asset('images/GambarTMJ.jpg') }}" alt="Tertib Lolos Logo" class="app-logo">
-                <h1 class="app-name">Tertib Lolos</h1>
+                <img src="{{ asset('images/GambarTMJ.jpg') }}" alt="Tertib Izin Lintas Logo" class="app-logo">
+                <h1 class="app-name">Tertib Izin Lintas</h1>
                 <p class="welcome-text">Selamat Datang Kembali</p>
             </div>
             <div class="login-form">

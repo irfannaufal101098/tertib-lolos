@@ -24,7 +24,7 @@ class FormResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        $query = parent::getEloquentQuery();
+        $query = parent::getEloquentQuery()->orderBy('tanggal', 'desc');
 
         if (in_array(Auth::user()->role->name, ['Admin', 'Validator', 'Viewer', 'Verificator'])) {
             return $query;
@@ -122,11 +122,6 @@ class FormResource extends Resource
                     ->relationship('DataSecurity', 'nama')
                     ->required(),
 
-                // Forms\Components\Select::make('data_securities_id')
-                // ->label('NIK Security')
-                // ->relationship('DataSecurity', 'nik')
-                // ->required(),
-
                 Forms\Components\Select::make('data_securities_id')
                     ->label('Jabatan Security')
                     ->relationship('DataSecurity', 'jabatan')
@@ -217,9 +212,8 @@ class FormResource extends Resource
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
+                Tables\Actions\DeleteBulkAction::make()
+                    ->label('Delete'),
             ]);
     }
 

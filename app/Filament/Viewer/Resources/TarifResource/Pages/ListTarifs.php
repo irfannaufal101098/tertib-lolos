@@ -16,4 +16,9 @@ class ListTarifs extends ListRecords
             // Actions\CreateAction::make(),
         ];
     }
+    
+    public function getTitle(): string
+    {
+        return "Daftar Tarif";
+    }
 }

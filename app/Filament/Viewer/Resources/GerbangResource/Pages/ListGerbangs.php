@@ -16,4 +16,9 @@ class ListGerbangs extends ListRecords
             // Actions\CreateAction::make(),
         ];
     }
+    
+    public function getTitle(): string
+    {
+        return "Daftar Gerbang Asal";
+    }
 }
